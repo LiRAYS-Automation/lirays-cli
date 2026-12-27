@@ -1367,6 +1367,8 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 [[package]]
 name = "lirays"
 version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6e19adfecb7e55777b1ccee8d50ea6320ab809559ef95606bfd5956191dec09"
 dependencies = [
  "futures-util",
  "getrandom 0.4.4",
