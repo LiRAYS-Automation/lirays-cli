@@ -1,5 +1,5 @@
 # The deb and rpm packages. `packaging/linux.sh` fills the variables.
-name: cokuyo-cli
+name: lirays-cli
 arch: ${ARCH}
 platform: linux
 version: ${VERSION}
@@ -7,23 +7,23 @@ version_schema: semver
 release: "1"
 section: utils
 priority: optional
-maintainer: Cokuyo <packages@cokuyo.invalid>
+maintainer: LiRAYS Automation <packages@lirays.invalid>
 description: |
-  The cokuyo command, for the Cokuyo SCADA platform.
+  The lirays command, for the LiRAYS Scada platform.
   It works with the variables of a server and administers it, from a terminal or a
   script.
-vendor: Cokuyo
-homepage: https://github.com/Cokuyo/cokuyo-cli
+vendor: LiRAYS Automation
+homepage: https://github.com/LiRAYS-Automation/lirays-cli
 license: MIT
 contents:
-  - src: /tmp/cokuyo
-    dst: /usr/bin/cokuyo
+  - src: /tmp/lirays
+    dst: /usr/bin/lirays
     file_info: { mode: 0755 }
   - src: LICENSE
-    dst: /usr/share/doc/cokuyo-cli/copyright
+    dst: /usr/share/doc/lirays-cli/copyright
     file_info: { mode: 0644 }
   - src: /work/third-party-licenses.txt
-    dst: /usr/share/doc/cokuyo-cli/third-party-licenses.txt
+    dst: /usr/share/doc/lirays-cli/third-party-licenses.txt
     file_info: { mode: 0644 }
 overrides:
   deb:

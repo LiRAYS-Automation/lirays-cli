@@ -23,7 +23,7 @@ pub(crate) struct Said {
 
 impl Person {
     pub(crate) fn new(name: &str) -> Self {
-        let folder = format!("cokuyo-cli-{}-{name}", std::process::id());
+        let folder = format!("lirays-cli-{}-{name}", std::process::id());
         Self {
             folder: std::env::temp_dir().join(folder),
             variables: Vec::new(),
@@ -31,13 +31,13 @@ impl Person {
     }
 
     pub(crate) fn command(&self, arguments: &[&str]) -> Command {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_cokuyo"));
-        for name in ["COKUYO_TOKEN", "COKUYO_ADDRESS", "COKUYO_KEY"] {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_lirays"));
+        for name in ["LIRAYS_TOKEN", "LIRAYS_ADDRESS", "LIRAYS_KEY"] {
             command.env_remove(name);
         }
         command
             .args(arguments)
-            .env("COKUYO_CONFIG", &self.folder)
+            .env("LIRAYS_CONFIG", &self.folder)
             .envs(self.variables.iter().map(|(name, value)| (name, value)))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

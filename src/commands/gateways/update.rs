@@ -5,8 +5,8 @@ use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 use std::time::Duration;
 
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     AddReleasePartRequest, CreateReleaseRequest, Gateway, GatewayUpdate, GatewayUpdateState,
     GetGatewayRequest, StartGatewayUpdateRequest,
 };
@@ -38,7 +38,7 @@ pub(super) async fn run(
 ) -> Result<()> {
     if !gateway.remote_updates {
         return Err(Failure::new(format_args!(
-            "{0} does not allow updates from the server: turn them on with `cokuyo gateways edit \
+            "{0} does not allow updates from the server: turn them on with `lirays gateways edit \
              {0} --remote-updates on`",
             gateway.name
         )));
@@ -51,7 +51,7 @@ pub(super) async fn run(
     let name = &gateway.name;
     if !waits {
         return output.show(&answer, || {
-            format!("{name} is being updated. See how it goes with `cokuyo gateways show {name}`.")
+            format!("{name} is being updated. See how it goes with `lirays gateways show {name}`.")
         });
     }
     let done = wait(client, answer.gateway.unwrap_or_default()).await?;
@@ -145,7 +145,7 @@ async fn wait(client: &Client, mut gateway: Gateway) -> Result<Gateway> {
         }
         if state == GatewayUpdateState::Starting && since.elapsed() > TRIAL {
             let why =
-                "it is not known yet whether the new version works: see `cokuyo gateways show`";
+                "it is not known yet whether the new version works: see `lirays gateways show`";
             return Err(Failure::new(why));
         }
         before = state;

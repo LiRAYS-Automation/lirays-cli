@@ -5,12 +5,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use cokuyo::api::{
+use lirays::api::{
     self, FieldValues, ListNotificationRulesRequest, ListNotificationRulesResponse,
     NotificationGroup, NotificationGroupAccounts, NotificationRule, NotificationStep,
     NotificationSteps, Notifier, SecretValue, User,
 };
-use cokuyo::{Client, Error, ErrorCode};
+use lirays::{Client, Error, ErrorCode};
 
 use crate::ask;
 use crate::commands::accounts::all_users;

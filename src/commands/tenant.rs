@@ -5,8 +5,8 @@ mod moving;
 use std::path::PathBuf;
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     GetTenantSettingsRequest, TenantSettingChange, TenantSettingsGroup, UpdateTenantSettingsRequest,
 };
 
@@ -23,7 +23,7 @@ pub(crate) enum Command {
     /// Take everything that the server has away in one file: variables, history, views,
     /// integrations, users and gateways.
     Export {
-        /// The file to write, such as plant.cokuyo.
+        /// The file to write, such as plant.lirays.
         file: PathBuf,
         /// Read the password for the file from the standard input.
         #[arg(long)]

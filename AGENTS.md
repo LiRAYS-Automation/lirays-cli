@@ -1,6 +1,6 @@
-# cokuyo-cli: instructions for agents
+# lirays-cli: instructions for agents
 
-This repository holds the `cokuyo` command of Cokuyo. It is open source under the
+This repository holds the `lirays` command of LiRAYS. It is open source under the
 MIT license.
 
 ## Layout
@@ -23,7 +23,7 @@ tests/real_server.rs   the program against a real one, only when it is asked for
 
 ## Rules
 
-- The command only uses the Rust SDK, `cokuyo` on crates.io. What it needs of the
+- The command only uses the Rust SDK, `lirays` on crates.io. What it needs of the
   server and the SDK does not have is added there first.
 - It never touches the files of a server.
 - The result goes to the standard output, and what is said to a person to the
@@ -37,7 +37,7 @@ tests/real_server.rs   the program against a real one, only when it is asked for
 - The session changes only with its lock taken. Ctrl+C waits for it.
 - No `unwrap`, `expect` or `panic!` outside tests, and no silent errors.
 - Comments are few, for what is not obvious.
-- Nothing here may depend on private Cokuyo code. Keep private details out of
+- Nothing here may depend on private LiRAYS code. Keep private details out of
   files, issues and pull requests: this repository is public.
 - Write everything in English.
 
@@ -49,5 +49,5 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 cargo deny check
 packaging/package.sh <folder>        # on a Mac with Docker; it uploads nothing
-COKUYO_SERVER=/path/to/cokuyo-server cargo test --locked --test real_server -- --ignored
+LIRAYS_SERVER=/path/to/lirays-server cargo test --locked --test real_server -- --ignored
 ```

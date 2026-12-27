@@ -1,8 +1,8 @@
 //! `profiles`: how the raw values of devices become those of variables.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     ConversionProfile, DeleteProfileRequest, ListProfilesRequest, ListProfilesResponse,
 };
 

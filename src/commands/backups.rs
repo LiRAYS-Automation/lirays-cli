@@ -3,8 +3,8 @@
 use std::time::Duration;
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{BackupKind, CreateBackupRequest, ListBackupsRequest, ListBackupsResponse};
+use lirays::Client;
+use lirays::api::{BackupKind, CreateBackupRequest, ListBackupsRequest, ListBackupsResponse};
 use tokio::time::sleep;
 
 use super::history::size;
@@ -45,7 +45,7 @@ pub(crate) async fn run(command: Command, client: &Client, output: &Output) -> R
     if !answer.key_saved {
         note(
             "Nobody said that the key of the backups is kept away from the machine. Without it \
-             they cannot be read: see `cokuyo-server backup key` there.",
+             they cannot be read: see `lirays-server backup key` there.",
         );
     }
     match answer.problem {

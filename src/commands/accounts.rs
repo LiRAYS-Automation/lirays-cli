@@ -1,7 +1,7 @@
 //! What the commands of users and of service accounts share.
 
-use cokuyo::Client;
-use cokuyo::api::{ListUsersRequest, ListUsersResponse, RoleList, User};
+use lirays::Client;
+use lirays::api::{ListUsersRequest, ListUsersResponse, RoleList, User};
 
 use crate::commands::roles;
 use crate::error::{Failure, Result};

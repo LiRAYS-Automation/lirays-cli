@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use cokuyo::{CommandLogin, Error, ErrorCode, ErrorReason, Login};
+use lirays::{CommandLogin, Error, ErrorCode, ErrorReason, Login};
 use tokio::time::timeout;
 
 use super::trust::Server;
@@ -93,7 +93,7 @@ async fn with_browser(login: &CommandLogin, way_back: &WayBack) -> Result<Answer
             }
         }
     };
-    let late = || Failure::new("nobody allowed it in 10 minutes; use `cokuyo login` again");
+    let late = || Failure::new("nobody allowed it in 10 minutes; use `lirays login` again");
     timeout(LASTS, answered).await.map_err(|_| late())?
 }
 

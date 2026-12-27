@@ -6,7 +6,7 @@ mod web;
 
 use clap::Args;
 
-use cokuyo::{Client, Error, ErrorReason, Fingerprint, Login as SdkLogin};
+use lirays::{Client, Error, ErrorReason, Fingerprint, Login as SdkLogin};
 
 use crate::ask::{self, Passwords};
 use crate::commands::roles::{FolderPaths, describe, folder_paths};
@@ -31,7 +31,7 @@ pub(crate) struct Login {
     #[arg(long, value_parser = read_name)]
     name: Option<String>,
     /// Trust the server that has the key with this fingerprint, which
-    /// `cokuyo-server init` shows.
+    /// `lirays-server init` shows.
     #[arg(long, value_name = "FINGERPRINT", value_parser = read_key)]
     key: Option<Fingerprint>,
     /// Do not open a browser: show the address of the page, to open it on another computer or
@@ -99,7 +99,7 @@ pub(crate) async fn login(login: Login, context: Option<&str>, output: &Output) 
             server.builder().connect(how).await?.log_out().await?;
         }
         return Err(Failure::new(format_args!(
-            "the context {name} is of {} at {}; give another --name, or remove it with `cokuyo \
+            "the context {name} is of {} at {}; give another --name, or remove it with `lirays \
              context remove {name}`",
             context.email, context.address
         )));

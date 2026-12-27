@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- The command is `lirays`, for LiRAYS Scada 0.9. Its contexts are in `~/.config/lirays`, or in the
+  folder of `LIRAYS_CONFIG`.
+- Scripts give the server in `LIRAYS_ADDRESS`, `LIRAYS_TOKEN` and `LIRAYS_KEY`.
+- The packages and the formula of Homebrew are `lirays-cli` and `lirays`.
+
 ## 0.7.0
 
 - `login` opens the browser, where the person logs in as always, also with the account of a

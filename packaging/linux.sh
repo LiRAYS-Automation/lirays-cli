@@ -15,11 +15,11 @@ for computer in amd64:x86_64 arm64:aarch64; do
   ARCH=${computer%:*}
   target=${computer#*:}-unknown-linux-gnu
   cargo zigbuild --release --locked --target "$target.2.28"
-  cp "/target/$target/release/cokuyo" /tmp/cokuyo
+  cp "/target/$target/release/lirays" /tmp/lirays
   export ARCH
   for format in deb rpm; do
     nfpm package --config packaging/nfpm.yaml --packager "$format" --target /out/
   done
   mkdir -p "/work/linux-$ARCH"
-  cp /tmp/cokuyo "/work/linux-$ARCH/"
+  cp /tmp/lirays "/work/linux-$ARCH/"
 done

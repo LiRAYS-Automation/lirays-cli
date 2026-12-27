@@ -1,20 +1,20 @@
-# cokuyo
+# lirays
 
-The command of [Cokuyo](https://github.com/Cokuyo), a SCADA platform. It works
+The command of [LiRAYS Scada](https://github.com/LiRAYS-Automation), a SCADA platform. It works
 with the variables of a server and administers it, from a terminal or a script.
 
 ```sh
-cokuyo login https://planta-norte
-cokuyo values watch /north/line1/temperature
-cokuyo values write /north/pump1/start true
-cokuyo history /north/pump1/speed --from 2026-12-01 --every 1h
-cokuyo alarms list /north
-cokuyo audit /north/pump1 --from 2026-12-01
-cokuyo namespace apply line1.yaml
-cokuyo users list --output json
+lirays login https://planta-norte
+lirays values watch /north/line1/temperature
+lirays values write /north/pump1/start true
+lirays history /north/pump1/speed --from 2026-12-01 --every 1h
+lirays alarms list /north
+lirays audit /north/pump1 --from 2026-12-01
+lirays namespace apply line1.yaml
+lirays users list --output json
 ```
 
-It uses the public [Rust SDK](https://github.com/Cokuyo/cokuyo-rust) and nothing
+It uses the public [Rust SDK](https://github.com/LiRAYS-Automation/lirays-rust) and nothing
 else, so it can do what the account that logged in may do. Until version 1.0,
 anything may change.
 
@@ -22,18 +22,18 @@ anything may change.
 
 | System | How |
 | --- | --- |
-| macOS, and Linux with Homebrew | `brew install cokuyo/tap/cokuyo` |
-| Debian, Ubuntu, Raspberry Pi OS | The package `cokuyo-cli`, from the repository of the server or as a `.deb` file |
-| Red Hat, Rocky, Alma, Fedora | The package `cokuyo-cli`, from the repository of the server or as an `.rpm` file |
-| Any other | An archive with the program, or `cargo install --locked --git https://github.com/Cokuyo/cokuyo-cli` with [Rust](https://rustup.rs) |
+| macOS, and Linux with Homebrew | `brew install lirays-automation/tap/lirays` |
+| Debian, Ubuntu, Raspberry Pi OS | The package `lirays-cli`, from the repository of the server or as a `.deb` file |
+| Red Hat, Rocky, Alma, Fedora | The package `lirays-cli`, from the repository of the server or as an `.rpm` file |
+| Any other | An archive with the program, or `cargo install --locked --git https://github.com/LiRAYS-Automation/lirays-cli` with [Rust](https://rustup.rs) |
 
 The packages and the archives are in the
-[releases](https://github.com/Cokuyo/cokuyo-cli/releases). The server does not need it, and it does
+[releases](https://github.com/LiRAYS-Automation/lirays-cli/releases). The server does not need it, and it does
 not need the server in the same computer.
 
 ## Commands
 
-`cokuyo <command> --help` explains each one.
+`lirays <command> --help` explains each one.
 
 | Command | What it does |
 | --- | --- |
@@ -66,8 +66,8 @@ What removes something asks first. A script answers with `--yes`.
 ## The history
 
 ```sh
-cokuyo history /north/pump1/speed --from 2026-12-01 --every 1d
-cokuyo history /north/pump1/speed --from 2026-12-01 --file december.parquet
+lirays history /north/pump1/speed --from 2026-12-01 --every 1d
+lirays history /north/pump1/speed --from 2026-12-01 --file december.parquet
 ```
 
 Without `--every`, it shows each value when there are few, and intervals when there are
@@ -78,21 +78,21 @@ ends in `.part`.
 ## Finding variables
 
 ```sh
-cokuyo namespace find pump3 temperature
-cokuyo namespace find --folder /north --state bad,empty --order time
+lirays namespace find pump3 temperature
+lirays namespace find --folder /north --state bad,empty --order time
 ```
 
 Each word must be in the path of the variable: in its name, or in that of a folder it is in.
 
-`cokuyo namespace apply line1.yaml --check` says what a file would create and change, without
+`lirays namespace apply line1.yaml --check` says what a file would create and change, without
 doing it.
 
 ## The alarms
 
 ```sh
-cokuyo alarms list /north --priority high
-cokuyo alarms acknowledge 12@480 --comment "On my way"
-cokuyo alarms shelve 12 --for 1h --reason "Cleaning the sensor"
+lirays alarms list /north --priority high
+lirays alarms acknowledge 12@480 --comment "On my way"
+lirays alarms shelve 12 --for 1h --reason "Cleaning the sensor"
 ```
 
 `list` names each alarm as `12@480`: its id, and the batch where it became active. If the
@@ -104,7 +104,7 @@ The alarms of a variable are defined in the file of `namespace apply`.
 
 ## Who is told of the alarms
 
-`cokuyo notifications apply told.yaml` creates what the file has and the tenant does not,
+`lirays notifications apply told.yaml` creates what the file has and the tenant does not,
 and changes the rest to be as it says. It removes nothing.
 
 ```yaml
@@ -131,8 +131,8 @@ alarms of folders that they may see, while the `addresses` of a step, such as th
 webhook, are told of all of them.
 
 ```sh
-cokuyo integrations plugins email
-cokuyo notifiers test "Plant mail" --to ana@example.com
+lirays integrations plugins email
+lirays notifiers test "Plant mail" --to ana@example.com
 ```
 
 The first one shows the settings of a plugin. `export` never writes the secrets.
@@ -143,9 +143,9 @@ The views are drawn in the web app. In a file they can go from one server to ano
 kept with the rest of a project:
 
 ```sh
-cokuyo views export Ovens --file ovens.yaml
-cokuyo views apply ovens.yaml
-cokuyo views entry set Ovens --role operator
+lirays views export Ovens --file ovens.yaml
+lirays views apply ovens.yaml
+lirays views entry set Ovens --role operator
 ```
 
 ```yaml
@@ -171,9 +171,9 @@ moves in a view, such as a fan that turns.
 ## The images and the symbols
 
 ```sh
-cokuyo graphics add hopper.svg photo.jpg
-cokuyo graphics export plant-graphics
-cokuyo graphics apply plant-graphics/graphics.yaml
+lirays graphics add hopper.svg photo.jpg
+lirays graphics export plant-graphics
+lirays graphics apply plant-graphics/graphics.yaml
 ```
 
 They are SVG, PNG, JPEG or WebP, up to 5 MB each. A symbol is an SVG of up to 1 MB whose parts do
@@ -200,10 +200,10 @@ views that show them, which name them with `graphic`.
 ## What happened
 
 ```sh
-cokuyo events --category alarm --priority high --from 2026-12-01
-cokuyo events /north --kind write --user ana@planta.com
-cokuyo audit --from 2026-12-01 --file december.csv
-cokuyo audit verify
+lirays events --category alarm --priority high --from 2026-12-01
+lirays events /north --kind write --user ana@planta.com
+lirays audit --from 2026-12-01 --file december.csv
+lirays audit verify
 ```
 
 The newest come first, 100 unless `--limit` says another number, and each account sees only
@@ -216,7 +216,7 @@ the disk of the server can make up another trail.
 
 ## Integrations in a file
 
-`cokuyo integrations apply plant.yaml` creates what the file has and the tenant does
+`lirays integrations apply plant.yaml` creates what the file has and the tenant does
 not, and changes the rest to be as it says. It removes nothing, and one that is already
 so goes on without a stop.
 
@@ -238,7 +238,7 @@ integrations:
       - {variable: /north/order, access: read}
 ```
 
-`cokuyo integrations plugins <id>` shows the settings and columns of a plugin. An
+`lirays integrations plugins <id>` shows the settings and columns of a plugin. An
 `external` one is a program of your own that uses an SDK: `apply` gives its token once.
 Secrets go in `secrets`, and `export` never writes them.
 
@@ -248,7 +248,7 @@ A plant gateway is a small computer at the plant, such as a Raspberry Pi, that r
 integrations there and connects out to the server.
 
 ```sh
-cokuyo gateways add north --folder /north
+lirays gateways add north --folder /north
 ```
 
 It gives the command to use at that computer, with a code that works once and for an hour.
@@ -273,7 +273,7 @@ they read. Everything reaches the history once the connection is back. `gateways
 much it may keep and what goes when that is full:
 
 ```sh
-cokuyo gateways edit north --buffer-size 5GB --when-full drop-oldest
+lirays gateways edit north --buffer-size 5GB --when-full drop-oldest
 ```
 
 `gateways show` says how much is waiting.
@@ -283,23 +283,23 @@ updated at its computer, as any program there. The server can do it too, if the 
 it:
 
 ```sh
-cokuyo gateways edit north --remote-updates on
-cokuyo gateways update north --file cokuyo-1.4.0-linux-arm64.release
+lirays gateways edit north --remote-updates on
+lirays gateways update north --file lirays-1.4.0-linux-arm64.release
 ```
 
 The file is the release for the computer of the gateway, of the version of the server and signed
-by Cokuyo. The server keeps it, so the next gateway with the same kind of computer needs no
+by LiRAYS. The server keeps it, so the next gateway with the same kind of computer needs no
 `--file`. If the new version does not start, or does not stay connected, the gateway goes back
 by itself to the one that it had, and the command says why. Its integrations start again, so
 the outputs of its devices go to their safe value and wait there for the next write: choose the
 moment.
 
-When a computer breaks, `cokuyo gateways new-code north` lets another one take its place.
+When a computer breaks, `lirays gateways new-code north` lets another one take its place.
 
 ## Logging in
 
 ```sh
-cokuyo login https://planta-norte
+lirays login https://planta-norte
 ```
 
 - **With the browser.** It opens the page of the server, where you log in as always, also with
@@ -313,17 +313,17 @@ cokuyo login https://planta-norte
   with `--email`. A script reads the password from the standard input with `--password-stdin`. It
   is never an option, which the other users of the machine would see.
 - **Its session is its own.** It goes on when you log out in the browser, and ends with
-  `cokuyo logout` or after 30 days without using it.
+  `lirays logout` or after 30 days without using it.
 - **The session** is kept in the keychain of the operating system. Where there is
   none, or with `--no-keychain`, it is kept in a file that only you can read, and
   the login says so.
 - **The server.** When its certificate is not trusted, the first login shows the
   fingerprint of its key and asks whether to trust it. Compare it with the one that
-  `cokuyo-server init` showed. If the key changes later, the command refuses to
+  `lirays-server init` showed. If the key changes later, the command refuses to
   connect.
 
-The contexts are in `~/.config/cokuyo`, or `%APPDATA%\cokuyo` in Windows.
-`COKUYO_CONFIG` gives another folder.
+The contexts are in `~/.config/lirays`, or `%APPDATA%\lirays` in Windows.
+`LIRAYS_CONFIG` gives another folder.
 
 ## In a script
 
@@ -332,9 +332,9 @@ nothing:
 
 | Variable | What it has |
 | --- | --- |
-| `COKUYO_ADDRESS` | The server, such as `https://planta-norte`. |
-| `COKUYO_TOKEN` | The token, from `cokuyo tokens create`. |
-| `COKUYO_KEY` | The fingerprint of the key of the server, if its certificate is not trusted. |
+| `LIRAYS_ADDRESS` | The server, such as `https://planta-norte`. |
+| `LIRAYS_TOKEN` | The token, from `lirays tokens create`. |
+| `LIRAYS_KEY` | The fingerprint of the key of the server, if its certificate is not trusted. |
 
 `--output json` gives the result in the JSON of the REST API. `values watch` and
 `alarms watch` give one JSON in each line. The result goes to the standard output, and everything else

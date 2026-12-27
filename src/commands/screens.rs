@@ -3,8 +3,8 @@
 use std::time::Duration;
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     ListScreensRequest, ListScreensResponse, RegisterScreenRequest, RevokeScreenRequest, Screen,
     UpdateScreenRequest,
 };

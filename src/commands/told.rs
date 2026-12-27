@@ -3,11 +3,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
-use cokuyo::api::{
+use jiff::SignedDuration;
+use lirays::api::{
     AlarmPriority, AlarmSelection, FolderRef, NotificationRule, NotificationStep, SelectedAlarms,
     SelectedItem, VariableRef, folder_ref, variable_ref,
 };
-use jiff::SignedDuration;
 use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
 
 use crate::commands::definitions::Fields;

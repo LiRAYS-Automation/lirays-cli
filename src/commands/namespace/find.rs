@@ -1,8 +1,8 @@
 //! `namespace find`: the variables with some words, or in some state.
 
 use clap::{Args, ValueEnum};
-use cokuyo::api::{self, VariableOrder, VariableState};
-use cokuyo::{Client, Reading, VariableRef};
+use lirays::api::{self, VariableOrder, VariableState};
+use lirays::{Client, Reading, VariableRef};
 use serde_json::json;
 
 use super::{ROOT, folder_at, located};

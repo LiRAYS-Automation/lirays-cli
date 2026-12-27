@@ -8,11 +8,11 @@ use std::io::{self, Write};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use clap::ValueEnum;
-use cokuyo::api;
 use comfy_table::presets::NOTHING;
 use comfy_table::{Cell, ContentArrangement, Table};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
+use lirays::api;
 use serde::Serialize;
 
 use crate::error::Result;

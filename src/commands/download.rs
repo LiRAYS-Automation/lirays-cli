@@ -6,7 +6,7 @@ use std::io::{self, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 
 use clap::ValueEnum;
-use cokuyo::{HistoryFile, HistoryFormat};
+use lirays::{HistoryFile, HistoryFormat};
 
 use crate::error::{Failure, Result};
 use crate::output::note;

@@ -2,7 +2,7 @@
 //! only when they are asked for:
 //!
 //! ```sh
-//! COKUYO_SERVER=/path/to/cokuyo-server cargo test --test real_server -- --ignored
+//! LIRAYS_SERVER=/path/to/lirays-server cargo test --test real_server -- --ignored
 //! ```
 
 mod common;
@@ -33,7 +33,7 @@ struct Plant {
 
 impl Plant {
     fn new(name: &str) -> Self {
-        let name = format!("cokuyo-cli-plant-{}-{name}", std::process::id());
+        let name = format!("lirays-cli-plant-{}-{name}", std::process::id());
         let folder = std::env::temp_dir().join(name);
         std::fs::create_dir_all(&folder).expect("a folder");
         // Both are taken at once, so that they are not the same.
@@ -86,14 +86,14 @@ impl Plant {
     }
 
     fn command(&self) -> Command {
-        let server = std::env::var_os("COKUYO_SERVER").expect("COKUYO_SERVER has the program");
+        let server = std::env::var_os("LIRAYS_SERVER").expect("LIRAYS_SERVER has the program");
         let mut command = Command::new(server);
         command
             .arg("--settings")
             .arg(self.folder.join("settings.yaml"))
-            .env_remove("COKUYO_SERVER")
+            .env_remove("LIRAYS_SERVER")
             .env(
-                "COKUYO_TELEMETRY_MANAGEMENT_ADDRESS",
+                "LIRAYS_TELEMETRY_MANAGEMENT_ADDRESS",
                 format!("127.0.0.1:{}", self.management),
             );
         command
@@ -130,7 +130,7 @@ impl Drop for Plant {
 }
 
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn a_plant_is_worked_with_from_a_terminal() {
     let mut plant = Plant::new("terminal");
     let ana = Person::new("ana");
@@ -305,7 +305,7 @@ north:
         .fails("/north/boxes: there is no permission for it");
     ana.run(&["users", "deactivate", "luis@example.com"])
         .says("no longer");
-    luis.run(&["whoami"]).fails("has ended; use `cokuyo login");
+    luis.run(&["whoami"]).fails("has ended; use `lirays login");
 
     ana.run(&[
         "service-accounts",
@@ -318,9 +318,9 @@ north:
     let token = ana.run(&["tokens", "create", "Recipes", "--expires-in", "1d"]);
     let mut program = Person::new("program");
     program.variables = vec![
-        ("COKUYO_ADDRESS", address.clone()),
-        ("COKUYO_TOKEN", token.out.trim().to_owned()),
-        ("COKUYO_KEY", plant.key.clone()),
+        ("LIRAYS_ADDRESS", address.clone()),
+        ("LIRAYS_TOKEN", token.out.trim().to_owned()),
+        ("LIRAYS_KEY", plant.key.clone()),
     ];
     program.run(&["whoami"]).says("Recipes");
 
@@ -393,7 +393,7 @@ integrations:
 ";
 
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn integrations_are_defined_in_a_file() {
     let plant = Plant::new("integrations");
     let ana = Person::new("ana-integrations");
@@ -474,7 +474,7 @@ fn integrations_are_defined_in_a_file() {
 
 /// The gateway joins with the very command that `add` gives.
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn a_gateway_is_added_and_joins() {
     let plant = Plant::new("gateways");
     let ana = Person::new("ana-gateways");
@@ -522,7 +522,7 @@ integrations:
     ana.run(&["gateways", "remove", "north", "--yes"]).fails("");
 
     let computer = Computer::new();
-    let join = added.out.split("cokuyo-server ").nth(1).expect("a command");
+    let join = added.out.split("lirays-server ").nth(1).expect("a command");
     computer.run(
         &format!("{join} --accept-eula"),
         "This machine is now the gateway north of Planta Norte.",
@@ -565,7 +565,7 @@ integrations:
     ana.run(&update).fails("it is not older than the server");
     let wrong = [&update[..], &["--file", env!("CARGO_MANIFEST_PATH")]].concat();
     ana.run(&wrong)
-        .fails("it is not a file of a release of Cokuyo");
+        .fails("it is not a file of a release of LiRAYS");
     let edit = ["gateways", "edit", "north", "--name", "south"];
     ana.run(&[&edit[..], &["--folder", "/south"]].concat())
         .gives("It is changed.");
@@ -584,21 +584,21 @@ struct Computer(PathBuf);
 
 impl Computer {
     fn new() -> Self {
-        let name = format!("cokuyo-cli-gateway-{}", std::process::id());
+        let name = format!("lirays-cli-gateway-{}", std::process::id());
         let folder = std::env::temp_dir().join(name);
         std::fs::create_dir_all(&folder).expect("a folder");
         Self(folder)
     }
 
     fn command(&self) -> Command {
-        let server = std::env::var_os("COKUYO_SERVER").expect("COKUYO_SERVER has the program");
+        let server = std::env::var_os("LIRAYS_SERVER").expect("LIRAYS_SERVER has the program");
         let mut command = Command::new(server);
         command
             .arg("--settings")
             .arg(self.0.join("settings.yaml"))
-            .env_remove("COKUYO_SERVER")
-            .env("COKUYO_STORAGE_DATA_FOLDER", self.0.join("data"))
-            .env("COKUYO_TELEMETRY_MANAGEMENT_ADDRESS", "127.0.0.1:0");
+            .env_remove("LIRAYS_SERVER")
+            .env("LIRAYS_STORAGE_DATA_FOLDER", self.0.join("data"))
+            .env("LIRAYS_TELEMETRY_MANAGEMENT_ADDRESS", "127.0.0.1:0");
         command
     }
 
@@ -641,7 +641,7 @@ oven:
 ";
 
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn the_alarms_are_followed_and_acknowledged() {
     let mut plant = Plant::new("alarms");
     let ana = Person::new("ana-alarms");
@@ -782,7 +782,7 @@ rules:
 ";
 
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn the_alarms_are_told_as_a_file_says() {
     let mut plant = Plant::new("notifications");
     let ana = Person::new("ana-notifications");
@@ -905,7 +905,7 @@ views:
 ";
 
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn the_views_go_from_one_server_to_another_in_a_file() {
     let plant = Plant::new("views");
     let ana = Person::new("ana-views");
@@ -951,7 +951,7 @@ fn the_views_go_from_one_server_to_another_in_a_file() {
     ana.run(&["views", "list", "--leading-to", "Ovens"])
         .says("1920 x 1080");
 
-    let folder = std::env::temp_dir().join(format!("cokuyo-graphics-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("lirays-graphics-{}", std::process::id()));
     std::fs::create_dir_all(&folder).expect("created");
     let at = |file: &str| folder.join(file).display().to_string();
     let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><script/>\
@@ -1015,7 +1015,7 @@ fn the_views_go_from_one_server_to_another_in_a_file() {
 
 /// Everything of a server goes to another, which had something else.
 #[test]
-#[ignore = "it needs a server, in COKUYO_SERVER"]
+#[ignore = "it needs a server, in LIRAYS_SERVER"]
 fn a_whole_tenant_goes_to_another_server() {
     const PROTECTED: &str = "a file for the other plant\n";
     let (north, south) = (Plant::new("tenant-north"), Plant::new("tenant-south"));
@@ -1033,9 +1033,9 @@ fn a_whole_tenant_goes_to_another_server() {
     ana.run_with(&["views", "apply", "-"], OVENS)
         .says("is created");
     ana.run(&["values", "write", "/oven/heat", "71.5"]).says("");
-    let folder = std::env::temp_dir().join(format!("cokuyo-tenant-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("lirays-tenant-{}", std::process::id()));
     std::fs::create_dir_all(&folder).expect("created");
-    let file = folder.join("north.cokuyo").display().to_string();
+    let file = folder.join("north.lirays").display().to_string();
     let with = ["--password-stdin"];
     let export = [&["tenant", "export", &file][..], &with].concat();
     ana.run_with(&export, "short\n").fails("12 characters");
@@ -1052,7 +1052,7 @@ fn a_whole_tenant_goes_to_another_server() {
     bea.run_with(&import, "it is another password\n")
         .fails("password");
     let whole = std::fs::read(&file).expect("read");
-    let cut = folder.join("cut.cokuyo").display().to_string();
+    let cut = folder.join("cut.lirays").display().to_string();
     std::fs::write(&cut, &whole[..whole.len() - 1]).expect("written");
     let of_cut = ["tenant", "import", &cut, "--password-stdin", "--yes"];
     bea.run_with(&of_cut, PROTECTED).fails("not whole");

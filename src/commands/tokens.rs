@@ -1,12 +1,12 @@
 //! `tokens`: what service accounts log in with.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use jiff::{Span, ZonedDateTime};
+use lirays::Client;
+use lirays::api::{
     CreateServiceTokenRequest, DeleteServiceTokenRequest, ListServiceTokensRequest,
     ListServiceTokensResponse,
 };
-use jiff::{Span, ZonedDateTime};
 
 use crate::ask;
 use crate::commands::service_accounts::find;

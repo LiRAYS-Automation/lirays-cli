@@ -1,8 +1,8 @@
 //! `notification-groups`: users who are told of the alarms together.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     DeleteNotificationGroupRequest, ListNotificationGroupsRequest, ListNotificationGroupsResponse,
     NotificationGroup, UpdateNotificationGroupRequest,
 };

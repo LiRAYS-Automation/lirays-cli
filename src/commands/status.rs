@@ -1,6 +1,6 @@
 //! `status`: how the server and its parts are, as its own variables tell.
 
-use cokuyo::{Client, api};
+use lirays::{Client, api};
 use serde_json::json;
 
 use super::namespace::look;

@@ -6,14 +6,14 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use cokuyo::api::form_field::Kind;
-use cokuyo::api::{
+use lirays::api::form_field::Kind;
+use lirays::api::{
     self, ConversionProfile, FieldValues, FormField, Integration, IntegrationPoint,
     IntegrationState, IntegrationStatus, ListIntegrationsRequest, ListIntegrationsResponse,
     ListPluginsRequest, MessageLevel, NewPoints, Plugin, PointAccess, PointDirection, SecretValue,
     WriteMode,
 };
-use cokuyo::{Client, Error, Target};
+use lirays::{Client, Error, Target};
 use serde::de::DeserializeOwned;
 
 use crate::ask;

@@ -1,7 +1,7 @@
 //! `context`: the servers where the person logged in.
 
 use clap::Subcommand;
-use cokuyo::{Client, Error, Login, SessionStore};
+use lirays::{Client, Error, Login, SessionStore};
 use serde_json::json;
 
 use crate::connect;
@@ -64,7 +64,7 @@ fn list(contexts: &Contexts, output: &Output) -> Result<()> {
             let mark = if is_current(name) { "*" } else { "" };
             [mark, name, &context.address, &context.email].map(str::to_owned)
         });
-        let nothing = "There are no contexts. Create one with `cokuyo login <address>`.";
+        let nothing = "There are no contexts. Create one with `lirays login <address>`.";
         table(["", "NAME", "ADDRESS", "EMAIL"], rows, nothing)
     })
 }
