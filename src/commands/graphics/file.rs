@@ -2,9 +2,9 @@
 
 use std::collections::BTreeMap;
 
-use cokuyo::api::symbol_action::Does as Done;
-use cokuyo::api::symbol_case::When;
-use cokuyo::api::{self, SymbolColors, SymbolDatumKind, SymbolSide};
+use lirays::api::symbol_action::Does as Done;
+use lirays::api::symbol_case::When;
+use lirays::api::{self, SymbolColors, SymbolDatumKind, SymbolSide};
 use serde::{Deserialize, Serialize};
 use serde_saphyr::FlowSeq;
 

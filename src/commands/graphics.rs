@@ -7,12 +7,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use cokuyo::api::{
+use file::{Picture, Pictures, Symbol};
+use lirays::api::{
     self, Graphic, GraphicFormat, GraphicRemoval, GraphicRemovalReason, ListGraphicsRequest,
     ListGraphicsResponse, ListedGraphic,
 };
-use cokuyo::{Client, Error};
-use file::{Picture, Pictures, Symbol};
+use lirays::{Client, Error};
 
 use crate::ask;
 use crate::commands::integrations::read_yaml;

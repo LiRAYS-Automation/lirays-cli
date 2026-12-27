@@ -492,53 +492,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
-name = "cokuyo"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "734a30f9c6b0df80ce4616255c8c60e0c0ff9ce0e6e49ebc2112ea061be9be3b"
-dependencies = [
- "futures-util",
- "getrandom 0.4.4",
- "httpdate",
- "pbjson",
- "pbjson-build",
- "prost",
- "prost-build",
- "protox",
- "reqwest",
- "rustls",
- "rustls-platform-verifier",
- "secrecy",
- "serde",
- "sha2",
- "thiserror",
- "tokio",
- "tokio-rustls",
- "tokio-tungstenite",
- "tracing",
-]
-
-[[package]]
-name = "cokuyo-cli"
-version = "0.7.0"
-dependencies = [
- "axum",
- "clap",
- "cokuyo",
- "comfy-table",
- "jiff",
- "keyring",
- "opener",
- "prost",
- "rpassword",
- "serde",
- "serde-saphyr",
- "serde_json",
- "thiserror",
- "tokio",
-]
-
-[[package]]
 name = "colorchoice"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1410,6 +1363,53 @@ name = "linux-raw-sys"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+
+[[package]]
+name = "lirays"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6e19adfecb7e55777b1ccee8d50ea6320ab809559ef95606bfd5956191dec09"
+dependencies = [
+ "futures-util",
+ "getrandom 0.4.4",
+ "httpdate",
+ "pbjson",
+ "pbjson-build",
+ "prost",
+ "prost-build",
+ "protox",
+ "reqwest",
+ "rustls",
+ "rustls-platform-verifier",
+ "secrecy",
+ "serde",
+ "sha2",
+ "thiserror",
+ "tokio",
+ "tokio-rustls",
+ "tokio-tungstenite",
+ "tracing",
+]
+
+[[package]]
+name = "lirays-cli"
+version = "0.8.0"
+dependencies = [
+ "axum",
+ "clap",
+ "comfy-table",
+ "jiff",
+ "keyring",
+ "lirays",
+ "opener",
+ "prost",
+ "rpassword",
+ "serde",
+ "serde-saphyr",
+ "serde_json",
+ "thiserror",
+ "tokio",
+]
 
 [[package]]
 name = "litemap"

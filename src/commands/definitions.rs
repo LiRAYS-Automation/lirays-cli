@@ -3,9 +3,9 @@
 use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 
-use cokuyo::Client;
-use cokuyo::api::field_value::Value;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::field_value::Value;
+use lirays::api::{
     ConversionProfile, ConversionStep, FieldValue, Gateway, Integration, IntegrationPoint,
     NewPoint, PointAccess, VariableRef, WriteMode, WritePace, variable_ref,
 };
@@ -325,7 +325,7 @@ impl Definition {
     }
 }
 
-/// Whether its code runs outside Cokuyo.
+/// Whether its code runs outside LiRAYS.
 pub(crate) fn is_external(integration: &Integration) -> bool {
     integration.plugin == "external"
 }

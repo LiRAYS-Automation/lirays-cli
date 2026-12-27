@@ -1,8 +1,8 @@
 //! `views entry`: the first view that each role sees.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{EntryViewChange, ListEntryViewsRequest, RoleRef, UpdateEntryViewsRequest};
+use lirays::Client;
+use lirays::api::{EntryViewChange, ListEntryViewsRequest, RoleRef, UpdateEntryViewsRequest};
 
 use super::{all, find_in};
 use crate::commands::roles;

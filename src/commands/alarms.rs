@@ -5,7 +5,7 @@ use std::str::FromStr;
 use std::time::Duration;
 
 use clap::{Args, Subcommand};
-use cokuyo::{
+use lirays::{
     ActOnAlarms, Acted, ActiveAlarm, Client, EventAuthor, FolderRef, FollowAlarms, FollowingAlarms,
     SeenAlarm, ServerError, api,
 };

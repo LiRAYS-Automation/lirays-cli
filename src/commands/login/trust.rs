@@ -1,6 +1,6 @@
 //! Which servers a login trusts.
 
-use cokuyo::{Client, ClientBuilder, Error, Fingerprint};
+use lirays::{Client, ClientBuilder, Error, Fingerprint};
 
 use crate::ask;
 use crate::connect::{key_changed, read_key};
@@ -82,12 +82,12 @@ impl Server {
         );
         if !ask::is_somebody_there() {
             return Err(Failure::new(format_args!(
-                "{what}\nIf it is the one that `cokuyo-server init` showed, give it with --key"
+                "{what}\nIf it is the one that `lirays-server init` showed, give it with --key"
             )));
         }
         note(what);
         note(
-            "It should be the one that `cokuyo-server init` showed, and the process log of the \
+            "It should be the one that `lirays-server init` showed, and the process log of the \
              server.",
         );
         if ask::is_sure("Do you trust it?")? {

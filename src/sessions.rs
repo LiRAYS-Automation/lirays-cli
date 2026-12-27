@@ -8,14 +8,14 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use cokuyo::{Session, SessionStore};
 use keyring::Entry;
+use lirays::{Session, SessionStore};
 
 use crate::contexts::{Home, Place};
 use crate::output::note;
 
 /// The name of the command in the keychain.
-const SERVICE: &str = "cokuyo";
+const SERVICE: &str = "lirays";
 
 /// The lock of the session in use, for [`wait_until_kept`].
 static IN_USE: OnceLock<PathBuf> = OnceLock::new();
@@ -167,7 +167,7 @@ mod tests {
 
     #[test]
     fn a_session_is_kept_in_a_file_of_the_user() {
-        let folder = std::env::temp_dir().join(format!("cokuyo-cli-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("lirays-cli-{}", std::process::id()));
         let kept = Kept::new(&Home::at(folder.clone()), "a", "https://a", Place::File);
         assert!(kept.load().expect("read").is_none());
         {

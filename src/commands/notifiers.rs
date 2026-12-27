@@ -1,8 +1,8 @@
 //! `notifiers`: what the alarms are told through.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     DeleteNotifierRequest, ListNotifiersRequest, ListNotifiersResponse, Notifier, NotifierState,
     TestNotifierRequest, UpdateNotifierRequest,
 };

@@ -3,9 +3,9 @@
 use std::path::PathBuf;
 
 use clap::{Args, ValueEnum};
-use cokuyo::Client;
-use cokuyo::api::{self, AlarmPriority, ErrorCode, EventAuthorKind, EventCategory, EventOrder};
 use jiff::tz::TimeZone;
+use lirays::Client;
+use lirays::api::{self, AlarmPriority, ErrorCode, EventAuthorKind, EventCategory, EventOrder};
 use serde_json::{Map, Value};
 
 use super::download::{self, Format};

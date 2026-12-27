@@ -3,9 +3,9 @@
 use std::path::PathBuf;
 
 use clap::{Args, Subcommand};
-use cokuyo::api::{self, GetHistoryStatusRequest, HistoryReadMode, Quality, Reason};
-use cokuyo::{Client, VariableRef};
 use jiff::tz::TimeZone;
+use lirays::api::{self, GetHistoryStatusRequest, HistoryReadMode, Quality, Reason};
+use lirays::{Client, VariableRef};
 
 use super::download::{self, Format};
 use super::values::{read_variable, with_reason};

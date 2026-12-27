@@ -3,13 +3,13 @@
 use std::collections::BTreeMap;
 
 use clap::{Args, Subcommand};
-use cokuyo::api::role_ref::Role as Which;
-use cokuyo::api::rule::Scope;
-use cokuyo::api::{
+use lirays::api::role_ref::Role as Which;
+use lirays::api::rule::Scope;
+use lirays::api::{
     self, BuiltInRole, Everything, FolderAction, FolderList, ListRolesRequest, ListRolesResponse,
     Permissions, Role, RoleRef, Rule, TenantAction, folder_ref, variable_description,
 };
-use cokuyo::{Client, Error, ErrorCode};
+use lirays::{Client, Error, ErrorCode};
 
 use crate::ask;
 use crate::commands::namespace::browse;
@@ -220,7 +220,7 @@ pub(crate) async fn read(client: &Client, names: &[String]) -> Result<Vec<RoleRe
                 let role = with_name(&created, name);
                 let role = role.ok_or_else(|| {
                     Failure::new(format_args!(
-                        "there is no role {name}; see `cokuyo roles list`"
+                        "there is no role {name}; see `lirays roles list`"
                     ))
                 })?;
                 Which::Custom(role.id)

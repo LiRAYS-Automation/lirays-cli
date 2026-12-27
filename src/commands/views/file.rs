@@ -2,8 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use cokuyo::api::view_element::Place;
-use cokuyo::api::{View, ViewBinding, ViewBox, ViewElement, ViewEnd, ViewPath, ViewPoint};
+use lirays::api::view_element::Place;
+use lirays::api::{View, ViewBinding, ViewBox, ViewElement, ViewEnd, ViewPath, ViewPoint};
 use serde::{Deserialize, Serialize};
 use serde_saphyr::FlowSeq;
 

@@ -1,8 +1,8 @@
 //! `providers`: those with whose accounts people can log in, such as Google.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     CreateProviderRequest, DeleteProviderRequest, ListProvidersRequest, ListProvidersResponse,
     Provider, UpdateProviderRequest,
 };

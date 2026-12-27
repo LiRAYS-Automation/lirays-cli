@@ -3,10 +3,10 @@
 use std::time::{Duration, SystemTime};
 
 use clap::{Args, Subcommand, ValueEnum};
-use cokuyo::api::variable_type::Type;
-use cokuyo::api::{self, variable_description};
-use cokuyo::{Batch, Change, Client, Data, EveryNews, News, Quality, Reading, Value, VariableRef};
 use jiff::{SignedDuration, Timestamp};
+use lirays::api::variable_type::Type;
+use lirays::api::{self, variable_description};
+use lirays::{Batch, Change, Client, Data, EveryNews, News, Quality, Reading, Value, VariableRef};
 use serde_json::{Value as Json, json};
 
 use crate::error::{Failure, Result};
@@ -326,7 +326,7 @@ fn show_batch(batch: &Batch, output: &Output) -> Result<()> {
     Ok(())
 }
 
-fn lost(name: &VariableRef, error: &cokuyo::ServerError, output: &Output) -> Result<()> {
+fn lost(name: &VariableRef, error: &lirays::ServerError, output: &Output) -> Result<()> {
     let json = json!({
         "path": path_json(name),
         "error": { "code": error.code.as_str_name(), "message": error.message },
@@ -356,7 +356,7 @@ pub(super) fn columns(value: Option<&Value>) -> [String; 3] {
     [value.data.to_string(), quality, time(micros(value.time))]
 }
 
-pub(super) fn with_reason(quality: &str, reason: Option<cokuyo::Reason>) -> String {
+pub(super) fn with_reason(quality: &str, reason: Option<lirays::Reason>) -> String {
     match reason {
         Some(reason) => format!("{quality}: {}", name_of(reason.as_str_name(), "REASON_")),
         None => quality.to_owned(),

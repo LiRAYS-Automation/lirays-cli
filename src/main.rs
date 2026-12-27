@@ -1,4 +1,4 @@
-//! The `cokuyo` command: works with a server through the Rust SDK, as the person
+//! The `lirays` command: works with a server through the Rust SDK, as the person
 //! who logged in or as a program.
 
 mod ask;

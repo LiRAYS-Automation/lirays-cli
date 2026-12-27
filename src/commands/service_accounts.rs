@@ -1,8 +1,8 @@
 //! `service-accounts`: the accounts of programs.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     CreateServiceAccountRequest, ListServiceAccountsRequest, ListServiceAccountsResponse,
     ServiceAccount, UpdateServiceAccountRequest,
 };
@@ -16,7 +16,7 @@ use crate::output::{Output, table};
 pub(crate) enum Command {
     /// Show the service accounts, also those that are not active.
     List,
-    /// Create a service account. It logs in with a token, from `cokuyo tokens
+    /// Create a service account. It logs in with a token, from `lirays tokens
     /// create`.
     Create {
         /// Its name, which no other service account has.
@@ -66,7 +66,7 @@ pub(crate) async fn run(command: Command, client: &Client, output: &Output) -> R
             };
             let answer = client.api().create_service_account(request).await?;
             output.show(&answer, || {
-                format!("{name} is created. Give it a token with `cokuyo tokens create`.")
+                format!("{name} is created. Give it a token with `lirays tokens create`.")
             })
         }
         Command::Update {

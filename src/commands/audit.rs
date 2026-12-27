@@ -1,8 +1,8 @@
 //! `audit`: who did what, and whether somebody changed what the server keeps of it.
 
 use clap::{Args, Subcommand, ValueEnum};
-use cokuyo::api::{self, EventCategory};
-use cokuyo::{Client, EventJournal};
+use lirays::api::{self, EventCategory};
+use lirays::{Client, EventJournal};
 
 use super::events::{self, Search};
 use crate::error::{Failure, Result};

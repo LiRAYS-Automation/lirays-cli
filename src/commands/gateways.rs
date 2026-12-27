@@ -5,8 +5,8 @@ mod update;
 use std::path::PathBuf;
 
 use clap::{Args, Subcommand, ValueEnum};
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     BufferDrop, BufferSettings, CreateGatewayCodeRequest, CreateGatewayRequest,
     DeleteGatewayRequest, Gateway, GatewayCode, ListGatewaysRequest, ListGatewaysResponse,
     UpdateGatewayRequest,
@@ -38,7 +38,7 @@ pub(crate) enum Command {
         folder: String,
         #[command(flatten)]
         buffer: Buffer,
-        /// Whether the server may give it another version of Cokuyo. It is off unless it is
+        /// Whether the server may give it another version of LiRAYS. It is off unless it is
         /// set.
         #[arg(long, value_name = "WHICH")]
         remote_updates: Option<Switch>,
@@ -65,7 +65,7 @@ pub(crate) enum Command {
         folder: Option<String>,
         #[command(flatten)]
         buffer: Buffer,
-        /// Whether the server may give it another version of Cokuyo.
+        /// Whether the server may give it another version of LiRAYS.
         #[arg(long, value_name = "WHICH")]
         remote_updates: Option<Switch>,
     },
@@ -194,7 +194,7 @@ pub(crate) async fn run(
             output.show(&answer, || match &answer.code {
                 Some(code) => format!("The gateway {name} is added. {}", how_to_join(code, who)),
                 None => format!(
-                    "The gateway {name} is added, but without a code; use `cokuyo gateways \
+                    "The gateway {name} is added, but without a code; use `lirays gateways \
                      new-code {name}`."
                 ),
             })
@@ -281,7 +281,7 @@ fn how_to_join(code: &GatewayCode, who: &Who) -> String {
         );
     }
     format!(
-        "Use this on its computer before {}, once:\n\n  cokuyo-server init gateway --url {address} \
+        "Use this on its computer before {}, once:\n\n  lirays-server init gateway --url {address} \
          --fingerprint {} --code {}",
         time(code.expires_us),
         code.server_fingerprint,

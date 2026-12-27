@@ -14,10 +14,10 @@ use axum::body::{Bytes, to_bytes};
 use axum::extract::Request;
 use axum::http::StatusCode;
 use axum::http::header::CONTENT_TYPE;
-use cokuyo::api;
-use cokuyo::api::folder_ref::Folder as At;
-use cokuyo::api::role_ref::Role as Which;
 use common::{Person, Said};
+use lirays::api;
+use lirays::api::folder_ref::Folder as At;
+use lirays::api::role_ref::Role as Which;
 use prost::Message;
 
 const PASSWORD: &str = "grey pump by the river\n";
@@ -445,13 +445,13 @@ async fn commands_at_once_take_turns_with_the_session() {
 async fn a_program_logs_in_with_its_token() {
     let server = Server::start(|what, _| not_asked(what)).await;
     let mut program = Person::new("program");
-    program.variables = vec![("COKUYO_TOKEN", "cky_1".to_owned())];
-    program.run(&["whoami"]).fails("COKUYO_ADDRESS");
+    program.variables = vec![("LIRAYS_TOKEN", "cky_1".to_owned())];
+    program.run(&["whoami"]).fails("LIRAYS_ADDRESS");
     let address = server.address.clone();
-    program.variables.push(("COKUYO_ADDRESS", address));
+    program.variables.push(("LIRAYS_ADDRESS", address));
     program.run(&["whoami"]).says("Planta Norte");
     let other = program.run(&["whoami", "--context", "plant"]);
-    other.fails("COKUYO_TOKEN is set");
+    other.fails("LIRAYS_TOKEN is set");
     assert!(!program.folder.exists(), "it keeps nothing");
 }
 
@@ -1056,7 +1056,7 @@ async fn a_gateway_is_updated_with_a_file() {
     })
     .await;
     let person = server.log_in("updates");
-    let file = person.folder.join("cokuyo.release");
+    let file = person.folder.join("lirays.release");
     std::fs::write(&file, &release).expect("written");
     let update = ["gateways", "update", "north", "--file"];
     let update = [&update[..], &[file.to_str().expect("text")]].concat();

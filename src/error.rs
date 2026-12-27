@@ -4,7 +4,7 @@ use std::fmt;
 use std::io;
 use std::process::ExitCode;
 
-use cokuyo::{Error, ServerError, Target};
+use lirays::{Error, ServerError, Target};
 
 pub(crate) type Result<T> = std::result::Result<T, Failure>;
 

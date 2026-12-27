@@ -8,12 +8,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use cokuyo::api::{
+use file::{Drawing, Drawn, Known, variables_of};
+use lirays::api::{
     self, ListViewsRequest, ListViewsResponse, VariableRef, View, ViewElements, ViewSummary,
     variable_ref,
 };
-use cokuyo::{Client, Error};
-use file::{Drawing, Drawn, Known, variables_of};
+use lirays::{Client, Error};
 
 use crate::ask;
 use crate::commands::graphics;

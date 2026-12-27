@@ -31,21 +31,21 @@ mod values;
 mod views;
 
 use clap::{Parser, Subcommand};
-use cokuyo::Client;
+use lirays::Client;
 
 use crate::connect::Who;
 use crate::contexts::Home;
 use crate::error::Result;
 use crate::output::{Format, Output};
 
-/// Work with a Cokuyo server: its variables, its tree, its users and its settings.
+/// Work with a LiRAYS server: its variables, its tree, its users and its settings.
 #[derive(Debug, Parser)]
 #[command(
-    name = "cokuyo",
+    name = "lirays",
     version,
     max_term_width = 100,
-    after_help = "In a script, log in as a program with the variables COKUYO_ADDRESS, \
-                  COKUYO_TOKEN and, if the certificate of the server is not trusted, COKUYO_KEY, \
+    after_help = "In a script, log in as a program with the variables LIRAYS_ADDRESS, \
+                  LIRAYS_TOKEN and, if the certificate of the server is not trusted, LIRAYS_KEY, \
                   the fingerprint of its key."
 )]
 pub(crate) struct Arguments {

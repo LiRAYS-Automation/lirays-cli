@@ -1,8 +1,8 @@
 //! `users`: the people who log in.
 
 use clap::Subcommand;
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     CreateUserRequest, DeleteUserSecondFactorRequest, Invitation, InviteUserRequest,
     ResetPasswordRequest, UpdateUserRequest, User,
 };

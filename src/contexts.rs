@@ -45,19 +45,19 @@ pub(crate) struct Contexts {
 }
 
 impl Home {
-    /// `COKUYO_CONFIG`, or the usual place of the operating system.
+    /// `LIRAYS_CONFIG`, or the usual place of the operating system.
     pub(crate) fn find() -> Result<Self> {
         let given = |name| env::var_os(name).filter(|value| !value.is_empty());
-        let folder = if let Some(folder) = given("COKUYO_CONFIG") {
+        let folder = if let Some(folder) = given("LIRAYS_CONFIG") {
             PathBuf::from(folder)
         } else if cfg!(windows) {
             let folder = given("APPDATA").ok_or_else(|| Failure::new("APPDATA is missing"))?;
-            Path::new(&folder).join("cokuyo")
+            Path::new(&folder).join("lirays")
         } else if let Some(folder) = given("XDG_CONFIG_HOME") {
-            Path::new(&folder).join("cokuyo")
+            Path::new(&folder).join("lirays")
         } else {
             let home = env::home_dir().ok_or_else(|| Failure::new("HOME is missing"))?;
-            home.join(".config/cokuyo")
+            home.join(".config/lirays")
         };
         Ok(Self(folder))
     }
@@ -156,16 +156,16 @@ impl Contexts {
     pub(crate) fn choose(&self, name: Option<&str>) -> Result<(&str, &Context)> {
         let Some(name) = name.or(self.current.as_deref()) else {
             return Err(Failure::new(if self.contexts.is_empty() {
-                "nobody is logged in; use `cokuyo login <address>`"
+                "nobody is logged in; use `lirays login <address>`"
             } else {
-                "no context is in use; choose one with `cokuyo context use <name>`"
+                "no context is in use; choose one with `lirays context use <name>`"
             }));
         };
         let context = self.contexts.get_key_value(name);
         context
             .map(|(name, context)| (name.as_str(), context))
             .ok_or_else(|| {
-                let why = "see `cokuyo context list`";
+                let why = "see `lirays context list`";
                 Failure::new(format_args!("there is no context {name}; {why}"))
             })
     }
@@ -289,10 +289,10 @@ mod tests {
             Err(error) => error.to_string(),
             Ok((name, _)) => panic!("it chose {name}"),
         };
-        assert!(why(&contexts, None).contains("cokuyo login"));
+        assert!(why(&contexts, None).contains("lirays login"));
         let one = context("https://a", "ana@a.com");
         contexts.contexts.insert("a".to_owned(), one);
-        assert!(why(&contexts, None).contains("cokuyo context use"));
+        assert!(why(&contexts, None).contains("lirays context use"));
         assert!(why(&contexts, Some("b")).contains("there is no context b"));
         contexts.current = Some("a".to_owned());
         assert_eq!(contexts.choose(None).map(|(name, _)| name).ok(), Some("a"));

@@ -9,16 +9,16 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use cokuyo::api::alarm_condition::Condition;
-use cokuyo::api::namespace_edit::Edit;
-use cokuyo::api::text_type::Limit;
-use cokuyo::api::variable_type::Type;
-use cokuyo::api::{
+use lirays::api::alarm_condition::Condition;
+use lirays::api::namespace_edit::Edit;
+use lirays::api::text_type::Limit;
+use lirays::api::variable_type::Type;
+use lirays::api::{
     self, Alarm, AlarmPriority, BrowseRequest, BrowseResponse, EditFolder, EditVariable,
     HistoryMode, HistoryRule, LimitLevel, LocatedVariable, VariableType, folder_ref,
     variable_description, variable_ref,
 };
-use cokuyo::{Client, Error, ErrorCode, Target};
+use lirays::{Client, Error, ErrorCode, Target};
 
 use crate::ask;
 use crate::error::{Failure, Result};

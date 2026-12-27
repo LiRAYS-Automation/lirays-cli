@@ -5,8 +5,8 @@ use std::fs::File;
 use std::io::Read;
 use std::path::Path;
 
-use cokuyo::Client;
-use cokuyo::api::{
+use lirays::Client;
+use lirays::api::{
     AddTenantImportPartRequest, Backup, FinishTenantImportRequest, StartTenantImportRequest,
     TenantExportInfo,
 };
@@ -55,7 +55,7 @@ pub(super) async fn import(
         format!("Done. What it had before is in its backup {}.", before.name)
     })?;
     note(
-        "The server starts again now. Log in again, with an account that the file has: `cokuyo \
+        "The server starts again now. Log in again, with an account that the file has: `lirays \
          login`.",
     );
     Ok(())

@@ -1,6 +1,6 @@
 //! Connecting to the server of the context in use, or as a program.
 
-use cokuyo::{Client, ClientBuilder, Error, Fingerprint, Login};
+use lirays::{Client, ClientBuilder, Error, Fingerprint, Login};
 
 use crate::contexts::{Context, Contexts, Home, normal_address, variable};
 use crate::error::{Failure, Result};
@@ -10,7 +10,7 @@ use crate::sessions::Kept;
 pub(crate) enum Who {
     /// The person of a context.
     Person { name: String, context: Context },
-    /// The program whose token is in `COKUYO_TOKEN`.
+    /// The program whose token is in `LIRAYS_TOKEN`.
     Program {
         address: String,
         token: String,
@@ -21,7 +21,7 @@ pub(crate) enum Who {
 impl Who {
     /// The program, when there is a token, or the person of a context.
     pub(crate) fn find(context: Option<&str>, home: &Home) -> Result<Self> {
-        if let Some(token) = variable("COKUYO_TOKEN")? {
+        if let Some(token) = variable("LIRAYS_TOKEN")? {
             return Self::program(token, context);
         }
         let contexts = Contexts::load(home)?;
@@ -34,14 +34,14 @@ impl Who {
 
     fn program(token: String, context: Option<&str>) -> Result<Self> {
         if context.is_some() {
-            let why = "COKUYO_TOKEN is set, so there is no context; remove one of them";
+            let why = "LIRAYS_TOKEN is set, so there is no context; remove one of them";
             return Err(Failure::new(why));
         }
-        let address = variable("COKUYO_ADDRESS")?.ok_or_else(|| {
-            Failure::new("COKUYO_TOKEN is set, and COKUYO_ADDRESS, with the server, is missing")
+        let address = variable("LIRAYS_ADDRESS")?.ok_or_else(|| {
+            Failure::new("LIRAYS_TOKEN is set, and LIRAYS_ADDRESS, with the server, is missing")
         })?;
-        let key = variable("COKUYO_KEY")?.map(|key| {
-            read_key(&key).map_err(|error| Failure::new(format_args!("COKUYO_KEY: {error}")))
+        let key = variable("LIRAYS_KEY")?.map(|key| {
+            read_key(&key).map_err(|error| Failure::new(format_args!("LIRAYS_KEY: {error}")))
         });
         Ok(Self::Program {
             address: normal_address(&address),
@@ -88,12 +88,12 @@ impl Who {
             (Self::Person { name, context }, error) => in_context(name, context, error),
             (Self::Program { key: None, .. }, error @ Error::Untrusted(_)) => {
                 Failure::new(format_args!(
-                    "{error}. If it is the one that `cokuyo-server init` showed, set it in \
-                     COKUYO_KEY"
+                    "{error}. If it is the one that `lirays-server init` showed, set it in \
+                     LIRAYS_KEY"
                 ))
             }
             (Self::Program { key: Some(_), .. }, Error::Untrusted(now)) => Failure::new(
-                format_args!("the server has another key than that of COKUYO_KEY: {now}"),
+                format_args!("the server has another key than that of LIRAYS_KEY: {now}"),
             ),
             (Self::Program { .. }, error) => error.into(),
         }
@@ -116,13 +116,13 @@ fn in_context(name: &str, context: &Context, error: Error) -> Failure {
     let address = &context.address;
     match (error, &context.key) {
         (Error::SessionEnded(_), _) => Failure::new(format_args!(
-            "the session of {} at {address} has ended; use `cokuyo login {address}`",
+            "the session of {} at {address} has ended; use `lirays login {address}`",
             context.email
         )),
         (Error::Untrusted(now), Some(before)) => key_changed(address, name, before, now),
         (Error::Untrusted(_), None) => Failure::new(format_args!(
             "this computer no longer trusts the certificate of {address}; to trust its key \
-             instead, use `cokuyo login {address}`"
+             instead, use `lirays login {address}`"
         )),
         (error, _) => error.into(),
     }
@@ -133,7 +133,7 @@ pub(crate) fn key_changed(address: &str, name: &str, before: &str, now: Fingerpr
     Failure::new(format_args!(
         "the key of {address} has changed, and somebody may be pretending to be it\n  \
          before: {before}\n  now:    {now}\n\
-         If the server was installed again, compare it with what `cokuyo-server init` showed, \
-         and then use `cokuyo context remove {name}` and log in again"
+         If the server was installed again, compare it with what `lirays-server init` showed, \
+         and then use `lirays context remove {name}` and log in again"
     ))
 }
