@@ -7,7 +7,7 @@ version_schema: semver
 release: "1"
 section: utils
 priority: optional
-maintainer: LiRAYS LLC <packages@lirays.invalid>
+maintainer: LiRAYS LLC <info@lirays.com>
 description: |
   The lirays command, for the LiRAYS Scada platform.
   It works with the variables of a server and administers it, from a terminal or a
